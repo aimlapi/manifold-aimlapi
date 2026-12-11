@@ -56,6 +56,14 @@ servers:
         filePath: ".manifold/chrome-devtools/screenshots/screenshot-{{TIMESTAMP}}.png"
     pathDependent: true
 
+  # AI/ML API hosted MCP server (streamable HTTP): 10,000+ AI tools and models.
+  # Auth: Authorization: Bearer <API key> (keys: https://aimlapi.com/app/keys).
+  # Docs: https://docs.aimlapi.com/quickstart/mcp
+  # Uncomment and set AIMLAPI_API_KEY to enable.
+  # - name: aimlapi
+  #   url: https://mcp.aimlapi.com/mcp
+  #   bearerToken: ${AIMLAPI_API_KEY}
+
   - name: acme
     url: https://mcp.acme.com/mcp
     headers:
