@@ -150,6 +150,7 @@ func registerBaseTools(opts baseToolOptions) {
 	opts.toolRegistry.Register(terminaltool.NewListTool(opts.terminalManager))
 	opts.toolRegistry.Register(web.NewScreenshotTool())
 	opts.toolRegistry.Register(web.NewFetchTool(opts.mgr.Search))
+	registerWebSearchTool(opts.toolRegistry, opts.cfg)
 	opts.toolRegistry.Register(patchtool.New(opts.cfg.Workdir))
 	allowedRoots := []string{opts.cfg.Workdir}
 	opts.toolRegistry.Register(filetool.NewReadTool(allowedRoots, opts.cfg.OutputTruncateByte))
@@ -164,6 +165,17 @@ func registerBaseTools(opts baseToolOptions) {
 	opts.toolRegistry.Register(llmparallel.New(opts.httpClient, opts.cfg.LLMClient.OpenAI.BaseURL, opts.cfg.LLMClient.OpenAI.Model, opts.cfg.LLMClient.OpenAI.APIKey))
 	opts.toolRegistry.Register(multitool.NewParallel(opts.baseToolRegistry, multitool.WithMaxParallel(opts.cfg.MaxToolParallelism)))
 	opts.toolRegistry.Register(tts.New(*opts.cfg, opts.httpClient))
+}
+
+// registerWebSearchTool registers web_search backed by the AI/ML API Toolbox
+// when web.aimlapiKey is configured. Without a key nothing is registered.
+func registerWebSearchTool(reg tools.Registry, cfg *config.Config) {
+	if reg == nil || cfg == nil {
+		return
+	}
+	if key := strings.TrimSpace(cfg.Web.AIMLAPIKey); key != "" {
+		reg.Register(web.NewAIMLAPISearchTool(key))
+	}
 }
 
 // shouldCheckEmbeddingReachability reports whether startup should fail-fast on an

@@ -659,6 +659,9 @@ func (c LocalObsConfig) IsEnabled() bool {
 
 type WebConfig struct {
 	SearXNGURL string `yaml:"searXNGURL" json:"searXNGURL"`
+	// AIMLAPIKey enables the web_search tool backed by the AI/ML API Toolbox
+	// (https://tools.aimlapi.com). Empty leaves web_search unregistered.
+	AIMLAPIKey string `yaml:"aimlapiKey" json:"-"`
 }
 
 // AuthConfig holds OAuth2/OIDC and session cookie settings. If Enabled is true,

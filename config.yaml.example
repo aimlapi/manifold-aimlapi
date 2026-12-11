@@ -56,6 +56,12 @@ allowTools:
   - run_cli
   - describe_image
   - web_fetch
+  # - web_search  # registered only when web.aimlapiKey is set (see below)
+
+# Optional web_search tool backed by the AI/ML API Toolbox (https://tools.aimlapi.com).
+# Leave aimlapiKey empty to keep web_search unregistered. Keys: https://aimlapi.com/app/keys
+# web:
+#   aimlapiKey: "${AIMLAPI_API_KEY}"
 
 exec:
   # Default timeout for one-shot command execution.
